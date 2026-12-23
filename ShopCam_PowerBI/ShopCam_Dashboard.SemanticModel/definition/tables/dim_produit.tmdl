@@ -1,0 +1,74 @@
+table dim_produit
+	lineageTag: bf11fa53-750e-46e3-8e1a-5f354fe2eb45
+
+	column id_produit_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 140ecda1-5923-4baa-bea1-cea759361825
+		summarizeBy: sum
+		sourceColumn: id_produit_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_produit_nk
+		dataType: int64
+		formatString: 0
+		lineageTag: a7b12555-7ab2-4ab0-ab55-8d700e0d5d72
+		summarizeBy: sum
+		sourceColumn: id_produit_nk
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku
+		dataType: string
+		lineageTag: 0d201756-6a40-4d32-8024-5c7a988ca8b5
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column libelle
+		dataType: string
+		lineageTag: db35da10-8f91-4d81-883e-ab4bfe95e8ed
+		summarizeBy: none
+		sourceColumn: libelle
+
+		annotation SummarizationSetBy = Automatic
+
+	column sous_categorie
+		dataType: string
+		lineageTag: 2450eb5c-c185-40ab-86cc-8d54822ce429
+		summarizeBy: none
+		sourceColumn: sous_categorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column categorie
+		dataType: string
+		lineageTag: 80dda292-6f7e-4581-9a93-2d506ecfb760
+		summarizeBy: none
+		sourceColumn: categorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column prix_achat_unitaire
+		dataType: double
+		lineageTag: e8bef2b9-441c-49ae-9b6e-f28ba23b58d3
+		summarizeBy: sum
+		sourceColumn: prix_achat_unitaire
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_produit = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "DWH_ShopCam", [ReturnSingleDatabase=true]),
+				    dwh_shopcam_dim_produit = Source{[Schema="dwh_shopcam",Item="dim_produit"]}[Data]
+				in
+				    dwh_shopcam_dim_produit
+
+	annotation PBI_ResultType = Table
+

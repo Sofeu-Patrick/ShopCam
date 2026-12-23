@@ -1,0 +1,118 @@
+table dim_temps
+	lineageTag: 7a074912-0883-4a73-91fc-acd343051d58
+
+	column id_temps_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: e54e6db8-9ece-4390-8366-22916738ec15
+		summarizeBy: sum
+		sourceColumn: id_temps_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_complete
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1f922020-7b87-43e9-92d6-320fce21be2f
+		summarizeBy: none
+		sourceColumn: date_complete
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column jour
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b7b75ee-6d5b-4759-b43f-fd05695a76f2
+		summarizeBy: sum
+		sourceColumn: jour
+
+		annotation SummarizationSetBy = Automatic
+
+	column mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 363900ab-9351-4fac-8d92-14c7414e0d8f
+		summarizeBy: sum
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_mois
+		dataType: string
+		lineageTag: f0c5df65-eb8d-4a30-bd5d-0280a78db96f
+		summarizeBy: none
+		sourceColumn: nom_mois
+		sortByColumn: mois
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fc79302-dd3f-4674-938a-3f9797432519
+		summarizeBy: sum
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: f15c1db4-0f6b-451d-ab56-06ba9691291c
+		summarizeBy: sum
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = Automatic
+
+	column jour_semaine
+		dataType: int64
+		formatString: 0
+		lineageTag: dbe655db-a73d-451b-b056-fb07851fb848
+		summarizeBy: sum
+		sourceColumn: jour_semaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_jour
+		dataType: string
+		lineageTag: a57e909c-359c-46dc-8da9-8d464f41bc42
+		summarizeBy: none
+		sourceColumn: nom_jour
+		sortByColumn: jour_semaine
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dc9447f5-f47f-4ea1-80a0-bb59d07b2a99
+		summarizeBy: none
+		sourceColumn: est_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column libelle
+		dataType: string
+		lineageTag: 6bbb0b3e-dd5e-451b-918f-6e64840501e1
+		summarizeBy: none
+		sourceColumn: libelle
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_temps = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "DWH_ShopCam", [ReturnSingleDatabase=true]),
+				    dwh_shopcam_dim_temps = Source{[Schema="dwh_shopcam",Item="dim_temps"]}[Data]
+				in
+				    dwh_shopcam_dim_temps
+
+	annotation PBI_ResultType = Table
+

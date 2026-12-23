@@ -1,0 +1,39 @@
+table dim_paiement
+	lineageTag: 5690f943-1e15-408d-b2ca-0cd0b918a07f
+
+	column id_paiement_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a77f0a4-849c-42e3-85df-64d56d884ee0
+		summarizeBy: sum
+		sourceColumn: id_paiement_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column mode_paiement
+		dataType: string
+		lineageTag: 811b8c8c-64e4-445a-ad5d-d1ef943d0044
+		summarizeBy: none
+		sourceColumn: mode_paiement
+
+		annotation SummarizationSetBy = Automatic
+
+	column famille_paiement
+		dataType: string
+		lineageTag: 24b147e4-8bfb-4e88-8886-b677045cde2e
+		summarizeBy: none
+		sourceColumn: famille_paiement
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_paiement = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "DWH_ShopCam", [ReturnSingleDatabase=true]),
+				    dwh_shopcam_dim_paiement = Source{[Schema="dwh_shopcam",Item="dim_paiement"]}[Data]
+				in
+				    dwh_shopcam_dim_paiement
+
+	annotation PBI_ResultType = Table
+

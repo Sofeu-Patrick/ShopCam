@@ -1,0 +1,144 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 282.5,
+        "y": 195
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 836.78205291153677,
+            "y": 654.78209520505322
+          },
+          "nodeIndex": "dim_agence",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 702.022960588755,
+            "y": -50
+          },
+          "nodeIndex": "dim_client",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1410.8677102777642,
+            "y": 244.02836173966165
+          },
+          "nodeIndex": "dim_paiement",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1410.8750900806835,
+            "y": 579.12358813780747
+          },
+          "nodeIndex": "dim_produit",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 586.54848734519646,
+            "y": 353.65660753755157
+          },
+          "nodeIndex": "dim_temps",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 46.581426774017473
+          },
+          "nodeIndex": "dim_transport",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 310.26572842841824,
+            "y": 91.263543071730737
+          },
+          "nodeIndex": "fact_livraisons",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1123.8222932287938,
+            "y": 361.05440004841387
+          },
+          "nodeIndex": "fact_ventes",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1694.8750900806835,
+            "y": 388.39104760252661
+          },
+          "nodeIndex": "Indicateurs",
+          "nodeLineageTag": "a70f23be-55db-5606-85a2-60cc43781af8",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1978.8750900806835,
+            "y": 364.39104760252661
+          },
+          "nodeIndex": "Villes",
+          "nodeLineageTag": "5d61f488-6fe2-57c3-a1d0-8c0f8e7e0576",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 80,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

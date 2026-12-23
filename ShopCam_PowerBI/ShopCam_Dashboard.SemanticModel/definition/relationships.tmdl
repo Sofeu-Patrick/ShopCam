@@ -1,0 +1,45 @@
+relationship rel_ventes_temps
+	fromColumn: fact_ventes.id_date_cmd_sk
+	toColumn: dim_temps.id_temps_sk
+
+relationship rel_ventes_client
+	fromColumn: fact_ventes.id_client_sk
+	toColumn: dim_client.id_client_sk
+
+relationship rel_ventes_produit
+	fromColumn: fact_ventes.id_produit_sk
+	toColumn: dim_produit.id_produit_sk
+
+relationship rel_ventes_agence
+	fromColumn: fact_ventes.id_agence_sk
+	toColumn: dim_agence.id_agence_sk
+
+relationship rel_ventes_paiement
+	fromColumn: fact_ventes.id_paiement_sk
+	toColumn: dim_paiement.id_paiement_sk
+
+relationship rel_livraisons_temps_cmd
+	fromColumn: fact_livraisons.id_date_cmd_sk
+	toColumn: dim_temps.id_temps_sk
+
+relationship rel_livraisons_temps_livraison
+	isActive: false
+	fromColumn: fact_livraisons.id_date_livraison_sk
+	toColumn: dim_temps.id_temps_sk
+
+relationship rel_livraisons_client
+	fromColumn: fact_livraisons.id_client_sk
+	toColumn: dim_client.id_client_sk
+
+relationship rel_livraisons_agence
+	fromColumn: fact_livraisons.id_agence_sk
+	toColumn: dim_agence.id_agence_sk
+
+relationship rel_livraisons_transport
+	fromColumn: fact_livraisons.id_transport_sk
+	toColumn: dim_transport.id_transport_sk
+
+relationship rel_agence_ville
+	fromColumn: dim_agence.ville
+	toColumn: Villes.Ville
+

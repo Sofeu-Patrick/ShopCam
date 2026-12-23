@@ -1,0 +1,332 @@
+table fact_ventes
+	lineageTag: 79f1b7bb-828d-4172-b753-e0bad23ed3d1
+
+	measure 'CA brut' = SUM(fact_ventes[montant_brut])
+		formatString: #,0
+		displayFolder: Ventes
+		lineageTag: 9850cfce-5989-58cc-8762-f60cdf91975c
+
+	measure Remises = SUM(fact_ventes[remise])
+		formatString: #,0
+		displayFolder: Ventes
+		lineageTag: 7de3b57b-772d-514e-8afc-c60379e334dc
+
+	measure 'CA net' = SUM(fact_ventes[montant_ca_net])
+		formatString: #,0
+		displayFolder: Ventes
+		lineageTag: 405c0a95-30da-5dba-81ac-ca81f5db4ee3
+
+	measure 'Coût achat' = SUM(fact_ventes[cout_achat_total])
+		formatString: #,0
+		displayFolder: Ventes
+		lineageTag: af35a145-4a0d-55b3-a4ab-81a810a805e2
+
+	measure 'Marge nette' = SUM(fact_ventes[marge_nette])
+		formatString: #,0
+		displayFolder: Ventes
+		lineageTag: a20e4ed2-675a-5d73-b788-7af230eb6bd8
+
+	measure 'Taux de marge' = DIVIDE([Marge nette], [CA net])
+		formatString: 0.0 %
+		displayFolder: Ventes
+		lineageTag: 92b9d8b6-22e5-5e22-af55-6469ccaed2a4
+
+	measure 'Taux de remise' = DIVIDE([Remises], [CA brut])
+		formatString: 0.0 %
+		displayFolder: Ventes
+		lineageTag: 3a28f60a-7a8c-52ce-a807-22ff716a89e9
+
+	measure 'Quantité vendue' = SUM(fact_ventes[qte])
+		formatString: #,0
+		displayFolder: Ventes
+		lineageTag: 414ad421-28f7-5bac-898c-ae9d6266a600
+
+	measure 'Nb commandes' = DISTINCTCOUNT(fact_ventes[id_cmd_dd])
+		formatString: #,0
+		displayFolder: Ventes
+		lineageTag: 6f1de536-225d-577b-8e19-d2f637644fbe
+
+	measure 'Panier moyen' = DIVIDE([CA net], [Nb commandes])
+		formatString: #,0
+		displayFolder: Ventes
+		lineageTag: ce38578b-3c95-51d8-81f4-06002f8d790b
+
+	measure 'Part du CA net' = DIVIDE([CA net], CALCULATE([CA net], ALLSELECTED()))
+		formatString: 0.0 %
+		displayFolder: Ventes
+		lineageTag: 5e8782d6-2a90-5de2-a297-06c3a7c97c96
+
+	measure 'CA net cumulé' = CALCULATE([CA net], FILTER(ALL(dim_temps[date_complete]), dim_temps[date_complete] <= MAX(dim_temps[date_complete])))
+		formatString: #,0
+		displayFolder: Ventes
+		lineageTag: 4437fc88-3b85-5601-9425-0a8f1a6d7107
+
+	measure 'Nb livraisons' = COUNTROWS(fact_livraisons)
+		formatString: #,0
+		displayFolder: Logistique
+		lineageTag: afa672f0-2b1e-5e40-a0fc-6e7e3560ce7a
+
+	measure 'Commandes livrées' = CALCULATE(COUNTROWS(fact_livraisons), NOT ISBLANK(fact_livraisons[delai_livraison_jours]))
+		formatString: #,0
+		displayFolder: Logistique
+		lineageTag: f5131961-6f55-53cf-9ef2-6a28adaf1e16
+
+	measure 'Commandes en transit' = [Nb livraisons] - [Commandes livrées]
+		formatString: #,0
+		displayFolder: Logistique
+		lineageTag: 14c3b154-5ac4-51fb-863d-824a5a51fd7b
+
+	measure 'Délai moyen (jours)' = AVERAGE(fact_livraisons[delai_livraison_jours])
+		formatString: 0.00
+		displayFolder: Logistique
+		lineageTag: 973ddfbf-e731-5591-a7d1-209fe4248758
+
+	measure 'Délai max (jours)' = MAX(fact_livraisons[delai_livraison_jours])
+		formatString: 0
+		displayFolder: Logistique
+		lineageTag: 41902fe7-7eb7-59c1-ab6a-eba2681ff35e
+
+	measure 'Coût transport' = SUM(fact_livraisons[cout_livraison])
+		formatString: #,0
+		displayFolder: Logistique
+		lineageTag: 73b5fa3d-9b40-55c8-8a8b-9248b8eb8162
+
+	measure 'Coût moyen par livraison' = AVERAGE(fact_livraisons[cout_livraison])
+		formatString: #,0
+		displayFolder: Logistique
+		lineageTag: 8482824a-b0d8-5805-ac5d-7218115f8561
+
+	measure 'Livraisons en 2 jours ou moins' = DIVIDE(CALCULATE(COUNTROWS(fact_livraisons), fact_livraisons[delai_livraison_jours] <= 2), [Commandes livrées])
+		formatString: 0.0 %
+		displayFolder: Logistique
+		lineageTag: 8ce6612b-29c0-53d6-8138-4d1ef2ddc139
+
+	measure 'Coût transport sur CA net' = DIVIDE([Coût transport], [CA net])
+		formatString: 0.00 %
+		displayFolder: Logistique
+		lineageTag: f40088c9-fbda-50aa-a21c-984a8a74a43a
+
+	measure 'Livraisons par date de livraison' = CALCULATE([Nb livraisons], USERELATIONSHIP(fact_livraisons[id_date_livraison_sk], dim_temps[id_temps_sk]))
+		formatString: #,0
+		displayFolder: Logistique
+		lineageTag: 3299afbf-3f5d-5056-9e8a-6f24d55a6ce0
+
+	measure 'Nb clients' = DISTINCTCOUNTNOBLANK(dim_client[id_client_nk])
+		formatString: #,0
+		displayFolder: Clientèle
+		lineageTag: e48da673-545f-58ac-beb6-103a0f1c99d6
+
+	measure 'Nb clients acheteurs' = COUNTROWS(SUMMARIZE(fact_ventes, dim_client[id_client_nk]))
+		formatString: #,0
+		displayFolder: Clientèle
+		lineageTag: 27f84bf3-3e30-51e4-b68f-7a67c4357678
+
+	measure 'Clients VIP actuels' = CALCULATE(DISTINCTCOUNTNOBLANK(dim_client[id_client_nk]), dim_client[segment] = "VIP", dim_client[date_fin] >= DATE(2199, 1, 1))
+		formatString: #,0
+		displayFolder: Clientèle
+		lineageTag: fc4a6d6a-bf01-5bea-aab1-a5bfcc194d7f
+
+	measure 'CA net par client' = DIVIDE([CA net], [Nb clients acheteurs])
+		formatString: #,0
+		displayFolder: Clientèle
+		lineageTag: db859085-a968-5dfd-9c0e-88c7ddb2006c
+
+	measure 'Agence en tête' = VAR t = TOPN(1, VALUES(dim_agence[nom_agence]), [CA net]) RETURN MAXX(t, dim_agence[nom_agence])
+		displayFolder: Narratif
+		lineageTag: 6a2de4b7-4bd6-5a72-a130-619222c0355f
+
+	measure 'Catégorie en tête' = VAR t = TOPN(1, VALUES(dim_produit[categorie]), [CA net]) RETURN MAXX(t, dim_produit[categorie])
+		displayFolder: Narratif
+		lineageTag: d2c48b76-c262-5941-8840-b5efae3c219f
+
+	measure 'Transporteur le plus rapide' = VAR t = TOPN(1, FILTER(VALUES(dim_transport[transporteur]), NOT ISBLANK([Délai moyen (jours)])), -[Délai moyen (jours)]) RETURN MAXX(t, dim_transport[transporteur])
+		displayFolder: Narratif
+		lineageTag: 3cba5fdd-68d6-5dd6-8d93-aeab03c60f77
+
+	measure Narratif = "Sur la période choisie, ShopCam réalise " & FORMAT([CA net] / 1000000, "0.00") & " M FCFA de chiffre d'affaires net, avec une marge de " & FORMAT([Taux de marge], "0.0%") & ". " & [Agence en tête] & " est l'agence la plus performante et " & [Catégorie en tête] & " la catégorie qui rapporte le plus. Côté livraison, " & [Transporteur le plus rapide] & " est le transporteur le plus rapide (" & FORMAT([Délai moyen (jours)], "0.0") & " jours en moyenne pour l'ensemble)."
+		displayFolder: Narratif
+		lineageTag: af7164f0-23c9-5d34-af29-10ec2be965f5
+
+	measure 'Indicateur choisi' = SELECTEDVALUE(Indicateurs[Indicateur], "CA net")
+		displayFolder: Géographie
+		lineageTag: f587db76-c066-5840-8ea6-af04a7457935
+
+	measure 'Valeur indicateur' = SWITCH([Indicateur choisi], "CA net", [CA net], "Marge nette", [Marge nette], "Taux de marge", [Taux de marge], "Nb commandes", [Nb commandes], "Panier moyen", [Panier moyen], "Quantité vendue", [Quantité vendue], "Taux de remise", [Taux de remise], "Nb clients acheteurs", [Nb clients acheteurs], "Coût transport", [Coût transport], "Délai moyen (jours)", [Délai moyen (jours)])
+		displayFolder: Géographie
+		lineageTag: 8b5dda61-2199-52ec-b9d2-cbe14282318c
+
+		formatStringDefinition = VAR i = [Indicateur choisi] RETURN SWITCH(TRUE(), i IN {"Taux de marge", "Taux de remise"}, "0.0 %", i = "Délai moyen (jours)", "0.00", "#,0")
+
+	measure 'Écart à la moyenne' = VAR v = [Valeur indicateur] VAR moy = AVERAGEX(ALLSELECTED(dim_agence[ville]), [Valeur indicateur]) RETURN IF(ISBLANK(v), BLANK(), v - moy)
+		displayFolder: Géographie
+		lineageTag: 466322a1-cd81-55e8-a5dc-17cb717922db
+
+		formatStringDefinition = VAR i = [Indicateur choisi] RETURN SWITCH(TRUE(), i IN {"Taux de marge", "Taux de remise"}, "0.0 %", i = "Délai moyen (jours)", "0.00", "#,0")
+
+	measure Rang = VAR i = [Indicateur choisi] VAR petitMeilleur = i IN {"Coût transport", "Délai moyen (jours)", "Taux de remise"} VAR v = [Valeur indicateur] RETURN IF(ISBLANK(v), BLANK(), IF(petitMeilleur, RANKX(ALLSELECTED(dim_agence[ville]), [Valeur indicateur], , ASC), RANKX(ALLSELECTED(dim_agence[ville]), [Valeur indicateur], , DESC)))
+		formatString: 0
+		displayFolder: Géographie
+		lineageTag: 1082c855-0623-5f91-8c1e-71256cfcb3c2
+
+	measure 'Meilleure ville' = VAR i = [Indicateur choisi] VAR petitMeilleur = i IN {"Coût transport", "Délai moyen (jours)", "Taux de remise"} VAR lst = FILTER(ALLSELECTED(dim_agence[ville]), NOT ISBLANK([Valeur indicateur]) && dim_agence[ville] <> "En ligne") VAR hautT = TOPN(1, lst, [Valeur indicateur], DESC) VAR basT = TOPN(1, lst, [Valeur indicateur], ASC) RETURN IF(petitMeilleur, MAXX(basT, dim_agence[ville]), MAXX(hautT, dim_agence[ville]))
+		displayFolder: Géographie
+		lineageTag: 903208ba-1e21-5abd-8cb5-fba75a7bc970
+
+	measure 'Ventes en ligne' = CALCULATE([Valeur indicateur], dim_agence[type_agence] = "En ligne")
+		displayFolder: Géographie
+		lineageTag: 8d931bbd-45b7-55c0-be80-8d68cb0a2d53
+
+		formatStringDefinition = VAR i = [Indicateur choisi] RETURN SWITCH(TRUE(), i IN {"Taux de marge", "Taux de remise"}, "0.0 %", i = "Délai moyen (jours)", "0.00", "#,0")
+
+	measure 'Latitude ville' = IF(ISBLANK([Valeur indicateur]), BLANK(), MAX(Villes[Latitude]))
+		formatString: 0.0000
+		displayFolder: Géographie
+		lineageTag: 02460a2c-14e8-544d-9258-d0046a712402
+
+	measure 'Longitude ville' = IF(ISBLANK([Valeur indicateur]), BLANK(), MAX(Villes[Longitude]))
+		formatString: 0.0000
+		displayFolder: Géographie
+		lineageTag: 34282dcf-44ea-5f46-b271-189d698950d4
+
+	measure 'Titre carte' = "Carte des villes : " & [Indicateur choisi]
+		displayFolder: Géographie
+		lineageTag: a0b0b9ea-b539-5824-89e3-78c0b1a579a5
+
+	measure 'Titre barres' = "Comparaison des villes et du site web : " & [Indicateur choisi]
+		displayFolder: Géographie
+		lineageTag: 7645b8df-dfe1-5860-8a19-ecb9c4585ca9
+
+	column id_cmd_dd
+		dataType: int64
+		formatString: 0
+		lineageTag: 36548411-4079-4436-9e7d-136772f9b67c
+		summarizeBy: sum
+		sourceColumn: id_cmd_dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_produit_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 30d005c3-d0f5-4051-94a4-3e57ceb55d9e
+		summarizeBy: sum
+		sourceColumn: id_produit_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_date_cmd_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c098cd3-7dd1-48a6-88cf-3337c1c81d21
+		summarizeBy: sum
+		sourceColumn: id_date_cmd_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_client_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 0834ca4e-6cfa-4010-9e69-7d91b7070176
+		summarizeBy: sum
+		sourceColumn: id_client_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_agence_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f43da9d-008c-4ad7-815f-6600d8017ed3
+		summarizeBy: sum
+		sourceColumn: id_agence_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_paiement_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 79cdd099-d99d-4225-b291-bbfbebb07884
+		summarizeBy: sum
+		sourceColumn: id_paiement_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column qte
+		dataType: int64
+		formatString: 0
+		lineageTag: d242ec42-759d-47a7-b952-4364d1595936
+		summarizeBy: sum
+		sourceColumn: qte
+
+		annotation SummarizationSetBy = Automatic
+
+	column prix_unitaire_vente
+		dataType: double
+		lineageTag: 22a02f13-89eb-4ab3-b389-25809ab0e4cb
+		summarizeBy: sum
+		sourceColumn: prix_unitaire_vente
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column montant_brut
+		dataType: double
+		lineageTag: a76724a5-10d4-4703-a180-1f55f4f49c80
+		summarizeBy: sum
+		sourceColumn: montant_brut
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column remise
+		dataType: double
+		lineageTag: ba971e10-2cfb-4b76-8582-73828a52df6c
+		summarizeBy: sum
+		sourceColumn: remise
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column montant_ca_net
+		dataType: double
+		lineageTag: 54bc1898-bbad-444a-873e-6efa2b1888b6
+		summarizeBy: sum
+		sourceColumn: montant_ca_net
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cout_achat_total
+		dataType: double
+		lineageTag: 2548e7ef-40d1-43c4-ba5f-1b1d51f29251
+		summarizeBy: sum
+		sourceColumn: cout_achat_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column marge_nette
+		dataType: double
+		lineageTag: adc5437f-3ded-4703-a6a1-7b8e56c0972e
+		summarizeBy: sum
+		sourceColumn: marge_nette
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_ventes = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "DWH_ShopCam", [ReturnSingleDatabase=true]),
+				    dwh_shopcam_fact_ventes = Source{[Schema="dwh_shopcam",Item="fact_ventes"]}[Data]
+				in
+				    dwh_shopcam_fact_ventes
+
+	annotation PBI_ResultType = Table
+

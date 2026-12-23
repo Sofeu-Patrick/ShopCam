@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ShopCam_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d588fa52-660f-4b1d-b681-40baae2a9cb8"
+  }
+}

@@ -1,0 +1,30 @@
+table Indicateurs
+	lineageTag: a70f23be-55db-5606-85a2-60cc43781af8
+
+	column Indicateur
+		dataType: string
+		lineageTag: f07a1df3-1bca-5474-92ae-c4f0c770041f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Indicateur]
+		sortByColumn: Ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordre
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 91aba9cf-77bc-5127-a645-b0bcc5f6a96e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordre]
+
+		annotation SummarizationSetBy = User
+
+	partition Indicateurs = calculated
+		mode: import
+		source = DATATABLE("Indicateur", STRING, "Ordre", INTEGER, {{"CA net",1},{"Marge nette",2},{"Taux de marge",3},{"Nb commandes",4},{"Panier moyen",5},{"Quantité vendue",6},{"Taux de remise",7},{"Nb clients acheteurs",8},{"Coût transport",9},{"Délai moyen (jours)",10}})
+
+	annotation PBI_Id = c5a6765934ad5baf829e162addc55897
+

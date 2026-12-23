@@ -1,0 +1,56 @@
+table dim_agence
+	lineageTag: 875b75a1-5630-4f95-bbe5-b07f530d38f5
+
+	column id_agence_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 58a03ed3-529f-4c3f-a945-3bcf3f25bea9
+		summarizeBy: sum
+		sourceColumn: id_agence_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_agence_nk
+		dataType: int64
+		formatString: 0
+		lineageTag: 46f63bc3-45a1-47d9-87dd-99f01e7352bb
+		summarizeBy: sum
+		sourceColumn: id_agence_nk
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_agence
+		dataType: string
+		lineageTag: 5c0708c8-1127-4abf-842e-3ef80406b6ff
+		summarizeBy: none
+		sourceColumn: nom_agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column ville
+		dataType: string
+		lineageTag: 9253f5fa-ef1e-4bce-8cdd-2d518953aa04
+		summarizeBy: none
+		sourceColumn: ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_agence
+		dataType: string
+		lineageTag: 72ffd587-a285-4ce0-8050-325fcd970963
+		summarizeBy: none
+		sourceColumn: type_agence
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_agence = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "DWH_ShopCam", [ReturnSingleDatabase=true]),
+				    dwh_shopcam_dim_agence = Source{[Schema="dwh_shopcam",Item="dim_agence"]}[Data]
+				in
+				    dwh_shopcam_dim_agence
+
+	annotation PBI_ResultType = Table
+

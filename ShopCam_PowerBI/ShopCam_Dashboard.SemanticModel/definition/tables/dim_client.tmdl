@@ -1,0 +1,105 @@
+table dim_client
+	lineageTag: a66099eb-c4c3-40c9-a044-98f476f2a58e
+
+	column id_client_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: d0cad1b4-04e6-4d0d-92aa-889c98a4c0be
+		summarizeBy: sum
+		sourceColumn: id_client_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_client_nk
+		dataType: int64
+		formatString: 0
+		lineageTag: 32036850-844f-4c16-a386-594e8a98d6f1
+		summarizeBy: sum
+		sourceColumn: id_client_nk
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom
+		dataType: string
+		lineageTag: b164d5c4-f4af-4097-8c65-73df89754614
+		summarizeBy: none
+		sourceColumn: nom
+
+		annotation SummarizationSetBy = Automatic
+
+	column ville
+		dataType: string
+		lineageTag: be9dd50a-1dbb-4cde-b7c8-854167314b58
+		summarizeBy: none
+		sourceColumn: ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column quartier
+		dataType: string
+		lineageTag: 3e4ae2f1-1d0a-4f4d-8117-fd0345854bdd
+		summarizeBy: none
+		sourceColumn: quartier
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: 6b86d409-48f7-4f6d-9c36-c8ec15f9bd1e
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_inscription
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c75d589f-8c4a-4d08-9f4d-37f2025ce673
+		summarizeBy: none
+		sourceColumn: date_inscription
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column version
+		dataType: int64
+		formatString: 0
+		lineageTag: f940efc4-9904-426a-8566-2fec52b5d1aa
+		summarizeBy: sum
+		sourceColumn: version
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_debut
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4d9bfff0-dced-407e-a84f-1660f7941253
+		summarizeBy: none
+		sourceColumn: date_debut
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_fin
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 27bcd777-7f66-4885-acc9-808ba7dd76cf
+		summarizeBy: none
+		sourceColumn: date_fin
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_client = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "DWH_ShopCam", [ReturnSingleDatabase=true]),
+				    dwh_shopcam_dim_client = Source{[Schema="dwh_shopcam",Item="dim_client"]}[Data],
+				    #"Lignes filtrées" = Table.SelectRows(dwh_shopcam_dim_client, each ([id_client_nk] <> null))
+				in
+				    #"Lignes filtrées"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "c89928c31241a080d6c2",
+  "position": {
+    "x": 20,
+    "y": 226,
+    "z": 12000,
+    "height": 474,
+    "width": 700,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_temps"
+                    }
+                  },
+                  "Property": "nom_mois"
+                }
+              },
+              "queryRef": "dim_temps.nom_mois",
+              "nativeQueryRef": "nom_mois",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ventes"
+                    }
+                  },
+                  "Property": "Nb livraisons"
+                }
+              },
+              "queryRef": "fact_ventes.Nb livraisons",
+              "nativeQueryRef": "Nb livraisons"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ventes"
+                    }
+                  },
+                  "Property": "Livraisons par date de livraison"
+                }
+              },
+              "queryRef": "fact_ventes.Livraisons par date de livraison",
+              "nativeQueryRef": "Livraisons par date de livraison"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Commandes passées et commandes livrées par mois'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

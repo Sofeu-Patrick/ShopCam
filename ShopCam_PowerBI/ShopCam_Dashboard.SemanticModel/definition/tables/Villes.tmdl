@@ -1,0 +1,49 @@
+table Villes
+	lineageTag: 5d61f488-6fe2-57c3-a1d0-8c0f8e7e0576
+
+	column Ville
+		dataType: string
+		lineageTag: 191794c9-ffc7-5a62-94e2-4628bf67907b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ville]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Région
+		dataType: string
+		lineageTag: e66cccca-8a62-502f-a0a3-9fb425abe370
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Région]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		formatString: 0.0000
+		lineageTag: c00bd6bb-98a2-565c-b0e9-b34d503b6cd8
+		dataCategory: Latitude
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Latitude]
+
+		annotation SummarizationSetBy = User
+
+	column Longitude
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 7f836857-0668-5cb1-b698-693b924906ea
+		dataCategory: Longitude
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Longitude]
+
+		annotation SummarizationSetBy = User
+
+	partition Villes = calculated
+		mode: import
+		source = DATATABLE("Ville", STRING, "Région", STRING, "Latitude", DOUBLE, "Longitude", DOUBLE, {{"Yaoundé","Centre",3.8480,11.5021},{"Douala","Littoral",4.0511,9.7679},{"Bafoussam","Ouest",5.4781,10.4176},{"Garoua","Nord",9.3017,13.3921},{"Maroua","Extrême-Nord",10.5956,14.3247},{"Ngaoundéré","Adamaoua",7.3167,13.5833},{"Bamenda","Nord-Ouest",5.9631,10.1591},{"Buea","Sud-Ouest",4.1527,9.2410},{"Limbé","Sud-Ouest",4.0242,9.2149},{"Kumba","Sud-Ouest",4.6363,9.4469},{"Tiko","Sud-Ouest",4.0750,9.3600},{"Ebolowa","Sud",2.9000,11.1500},{"Kribi","Sud",2.9406,9.9100},{"Sangmélima","Sud",2.9333,11.9833},{"Bertoua","Est",4.5772,13.6846},{"Batouri","Est",4.4333,14.3667},{"Garoua-Boulaï","Est",5.8833,14.5500},{"Nkongsamba","Littoral",4.9547,9.9404},{"Edéa","Littoral",3.8000,10.1333},{"Loum","Littoral",4.7182,9.7351},{"Dschang","Ouest",5.4500,10.0667},{"Foumban","Ouest",5.7266,10.9000},{"Mbouda","Ouest",5.6333,10.2500},{"Bafang","Ouest",5.1500,10.1833},{"Mbalmayo","Centre",3.5167,11.5000},{"Obala","Centre",4.1667,11.5333},{"Kumbo","Nord-Ouest",6.2000,10.6667},{"Guider","Nord",9.9342,13.9486},{"Kousséri","Extrême-Nord",12.0769,15.0306},{"Mokolo","Extrême-Nord",10.7400,13.8000},{"Yagoua","Extrême-Nord",10.3417,15.2333},{"Meiganga","Adamaoua",6.5167,14.3000}})
+
+	annotation PBI_Id = 5d61f4886fe257c3a1d08c0f8e7e0576
+

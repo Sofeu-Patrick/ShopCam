@@ -1,0 +1,29 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-CM
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["fact_ventes","fact_livraisons","dim_transport","dim_temps","dim_produit","dim_paiement","dim_client","dim_agence"]
+
+annotation PBI_RemovedChildren = [{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"08d4e664-40ec-44cd-a763-c8d1e24215a7","fromColumnLocalLineageTag":"9002de80-d0bd-40ae-ad76-eee0b4e5e956","toTableLocalLineageTag":"51940a5d-356b-4228-baec-01ad7911b833","toColumnLocalLineageTag":"c43b6eee-6b62-4bb5-85f5-da338da546b3"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"08d4e664-40ec-44cd-a763-c8d1e24215a7","fromColumnLocalLineageTag":"a866e183-127b-459b-a35a-73720b5fb4c5","toTableLocalLineageTag":"a66099eb-c4c3-40c9-a044-98f476f2a58e","toColumnLocalLineageTag":"d0cad1b4-04e6-4d0d-92aa-889c98a4c0be"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"08d4e664-40ec-44cd-a763-c8d1e24215a7","fromColumnLocalLineageTag":"efadf335-a296-4405-bf6e-33407bcfb835","toTableLocalLineageTag":"875b75a1-5630-4f95-bbe5-b07f530d38f5","toColumnLocalLineageTag":"58a03ed3-529f-4c3f-a945-3bcf3f25bea9"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"08d4e664-40ec-44cd-a763-c8d1e24215a7","fromColumnLocalLineageTag":"f32f2db3-1d6e-4631-8cbd-a2c61ce22f98","toTableLocalLineageTag":"7a074912-0883-4a73-91fc-acd343051d58","toColumnLocalLineageTag":"e54e6db8-9ece-4390-8366-22916738ec15"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"08d4e664-40ec-44cd-a763-c8d1e24215a7","fromColumnLocalLineageTag":"5699f0c0-754a-4095-8b79-c3d4cfd94168","toTableLocalLineageTag":"7a074912-0883-4a73-91fc-acd343051d58","toColumnLocalLineageTag":"e54e6db8-9ece-4390-8366-22916738ec15"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"79f1b7bb-828d-4172-b753-e0bad23ed3d1","fromColumnLocalLineageTag":"5c098cd3-7dd1-48a6-88cf-3337c1c81d21","toTableLocalLineageTag":"7a074912-0883-4a73-91fc-acd343051d58","toColumnLocalLineageTag":"e54e6db8-9ece-4390-8366-22916738ec15"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"79f1b7bb-828d-4172-b753-e0bad23ed3d1","fromColumnLocalLineageTag":"6f43da9d-008c-4ad7-815f-6600d8017ed3","toTableLocalLineageTag":"875b75a1-5630-4f95-bbe5-b07f530d38f5","toColumnLocalLineageTag":"58a03ed3-529f-4c3f-a945-3bcf3f25bea9"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"79f1b7bb-828d-4172-b753-e0bad23ed3d1","fromColumnLocalLineageTag":"0834ca4e-6cfa-4010-9e69-7d91b7070176","toTableLocalLineageTag":"a66099eb-c4c3-40c9-a044-98f476f2a58e","toColumnLocalLineageTag":"d0cad1b4-04e6-4d0d-92aa-889c98a4c0be"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"79f1b7bb-828d-4172-b753-e0bad23ed3d1","fromColumnLocalLineageTag":"79cdd099-d99d-4225-b291-bbfbebb07884","toTableLocalLineageTag":"5690f943-1e15-408d-b2ca-0cd0b918a07f","toColumnLocalLineageTag":"6a77f0a4-849c-42e3-85df-64d56d884ee0"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"79f1b7bb-828d-4172-b753-e0bad23ed3d1","fromColumnLocalLineageTag":"30d005c3-d0f5-4051-94a4-3e57ceb55d9e","toTableLocalLineageTag":"bf11fa53-750e-46e3-8e1a-5f354fe2eb45","toColumnLocalLineageTag":"140ecda1-5923-4baa-bea1-cea759361825"}},"objectType":"Relationship"}]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
+
+ref table fact_ventes
+ref table fact_livraisons
+ref table dim_transport
+ref table dim_temps
+ref table dim_produit
+ref table dim_paiement
+ref table dim_client
+ref table dim_agence
+ref table Indicateurs
+ref table Villes
+
+ref cultureInfo fr-FR
+

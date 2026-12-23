@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "c347fbb53d13f9d27247",
+  "position": {
+    "x": 736,
+    "y": 471,
+    "z": 14000,
+    "height": 229,
+    "width": 524,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_temps"
+                    }
+                  },
+                  "Property": "date_complete"
+                }
+              },
+              "queryRef": "dim_temps.date_complete",
+              "nativeQueryRef": "date_complete",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ventes"
+                    }
+                  },
+                  "Property": "CA net cumulé"
+                }
+              },
+              "queryRef": "fact_ventes.CA net cumulé",
+              "nativeQueryRef": "CA net cumulé"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CA net cumulé sur l''année'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+table fact_livraisons
+	lineageTag: 08d4e664-40ec-44cd-a763-c8d1e24215a7
+
+	column id_cmd_dd
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f2f90be-4c84-4855-982d-1e0165a21854
+		summarizeBy: sum
+		sourceColumn: id_cmd_dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_date_cmd_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: f32f2db3-1d6e-4631-8cbd-a2c61ce22f98
+		summarizeBy: sum
+		sourceColumn: id_date_cmd_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_date_livraison_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 5699f0c0-754a-4095-8b79-c3d4cfd94168
+		summarizeBy: sum
+		sourceColumn: id_date_livraison_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_client_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: a866e183-127b-459b-a35a-73720b5fb4c5
+		summarizeBy: sum
+		sourceColumn: id_client_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_agence_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: efadf335-a296-4405-bf6e-33407bcfb835
+		summarizeBy: sum
+		sourceColumn: id_agence_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_transport_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 9002de80-d0bd-40ae-ad76-eee0b4e5e956
+		summarizeBy: sum
+		sourceColumn: id_transport_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column cout_livraison
+		dataType: double
+		lineageTag: bc21df2b-eded-4c3d-b8bd-3d7cf5e5c7cc
+		summarizeBy: sum
+		sourceColumn: cout_livraison
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delai_livraison_jours
+		dataType: int64
+		formatString: 0
+		lineageTag: 925b8e11-e154-44ce-84e6-1b753810e947
+		summarizeBy: sum
+		sourceColumn: delai_livraison_jours
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_livraisons = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "DWH_ShopCam", [ReturnSingleDatabase=true]),
+				    dwh_shopcam_fact_livraisons = Source{[Schema="dwh_shopcam",Item="fact_livraisons"]}[Data]
+				in
+				    dwh_shopcam_fact_livraisons
+
+	annotation PBI_ResultType = Table
+

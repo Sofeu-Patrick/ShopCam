@@ -1,0 +1,39 @@
+table dim_transport
+	lineageTag: 51940a5d-356b-4228-baec-01ad7911b833
+
+	column id_transport_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: c43b6eee-6b62-4bb5-85f5-da338da546b3
+		summarizeBy: sum
+		sourceColumn: id_transport_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column transporteur
+		dataType: string
+		lineageTag: 1f32bba5-025a-4e7f-a86f-9148121b96d8
+		summarizeBy: none
+		sourceColumn: transporteur
+
+		annotation SummarizationSetBy = Automatic
+
+	column statut_livraison
+		dataType: string
+		lineageTag: de1bc648-dc0a-4a27-ad2f-dcaf5ae11cab
+		summarizeBy: none
+		sourceColumn: statut_livraison
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_transport = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "DWH_ShopCam", [ReturnSingleDatabase=true]),
+				    dwh_shopcam_dim_transport = Source{[Schema="dwh_shopcam",Item="dim_transport"]}[Data]
+				in
+				    dwh_shopcam_dim_transport
+
+	annotation PBI_ResultType = Table
+
